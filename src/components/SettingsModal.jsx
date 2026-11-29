@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { nicknameFor } from "../lib/nickname";
 import { deliveryModes } from "../config/ordering";
 import { pick } from "../config/i18n";
@@ -19,6 +20,25 @@ export default function SettingsModal({
   onToggleLang, onShowInfo, onPrivacy,
   deliveryTimeOverrides, onChangeDeliveryTime,
 }) {
+  // Hidden: tapping the nickname card 5 times reveals this install's anonymous
+  // UID (tap it to copy), used to register a device in config/admin.js.
+  const [showUid, setShowUid] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const taps = useRef({ n: 0, at: 0 });
+  const onCardTap = () => {
+    const now = Date.now();
+    const tp = taps.current;
+    tp.n = now - tp.at < 1500 ? tp.n + 1 : 1;
+    tp.at = now;
+    if (tp.n >= 5) setShowUid(true);
+  };
+  const copyUid = async () => {
+    try {
+      await navigator.clipboard.writeText(uid);
+      setCopied(true);
+    } catch { /* clipboard unavailable: the UID is still selectable on screen */ }
+  };
+
   return (
     <div onClick={onClose} style={{ position: "fixed", inset: 0, zIndex: 140, background: "rgba(0,0,0,0.5)", display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
       <div onClick={e => e.stopPropagation()} style={{ background: "#fff", borderRadius: "24px 24px 0 0", padding: "14px 20px calc(32px + env(safe-area-inset-bottom))", width: "100%", maxWidth: 540, maxHeight: "85dvh", overflowY: "auto", overscrollBehavior: "contain", animation: "slideUp .3s ease" }}>
@@ -28,13 +48,18 @@ export default function SettingsModal({
           <button onClick={onClose} aria-label="Close" style={{ width: 36, height: 36, borderRadius: 12, border: "none", background: "#f3f4f6", color: "#374151", fontSize: 17, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}>✕</button>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 12, background: "#f9fafb", borderRadius: 16, padding: "14px 16px", marginBottom: 14, border: "1px solid #f3f4f6" }}>
+        <div onClick={onCardTap} style={{ display: "flex", alignItems: "center", gap: 12, background: "#f9fafb", borderRadius: 16, padding: "14px 16px", marginBottom: showUid ? 6 : 14, border: "1px solid #f3f4f6" }}>
           <div style={{ width: 40, height: 40, borderRadius: 12, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>🙂</div>
           <div style={{ minWidth: 0 }}>
             <div style={{ fontSize: 11, color: "#9ca3af", fontWeight: 700 }}>{t("myNicknameLabel")}</div>
             <div style={{ fontSize: 15, fontWeight: 900, color: "#111827" }}>{nicknameFor(uid, lang)}</div>
           </div>
         </div>
+        {showUid && uid && (
+          <div onClick={copyUid} style={{ fontSize: 11, color: "#6b7280", fontFamily: "monospace", wordBreak: "break-all", userSelect: "text", padding: "0 4px", marginBottom: 14, cursor: "pointer" }}>
+            UID: {uid} {copied ? "✓" : ""}
+          </div>
+        )}
 
         <button onClick={onToggleLang} style={rowStyle}>
           <span>{t("settingsLanguageLabel")}</span>
