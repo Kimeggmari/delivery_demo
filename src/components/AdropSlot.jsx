@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Adrop, isAdropAvailable } from "../lib/adrop";
+import { inlineAdPlugin, isInlineAdAvailable } from "../lib/adrop";
 
 // Native height of the native-ad card's headline/CTA strip (NativeAdCard.stripHeight).
 const NATIVE_STRIP_HEIGHT = 52;
@@ -19,7 +19,7 @@ function readClipBand() {
 }
 
 /**
- * Reserves space in the page for a native Adrop ad (iOS app only) and keeps
+ * Reserves space in the page for a native Adrop ad (iOS / Android app) and keeps
  * the native view lined up with it. Collapses to nothing until an ad is
  * received, and stays collapsed on no-fill / errors.
  *
@@ -29,7 +29,7 @@ function readClipBand() {
  * label: small caption shown above the ad (e.g. "광고"), inside the frame.
  */
 export default function AdropSlot({ unitId, type = "banner", width = 320, height = 50, hidden = false, label, style }) {
-  const enabled = isAdropAvailable() && !!unitId;
+  const enabled = isInlineAdAvailable() && !!unitId;
   const reactId = useId();
   const slotId = "adrop" + reactId.replace(/[^a-zA-Z0-9]/g, "");
   const ref = useRef(null);
@@ -47,6 +47,7 @@ export default function AdropSlot({ unitId, type = "banner", width = 320, height
     let frame = 0;
     let last = "";
     let listener;
+    const Adrop = inlineAdPlugin();
 
     const measure = () => {
       const el = ref.current;
