@@ -480,8 +480,8 @@ function PrivacyPage({ onBack, th, t, lang }) {
       content: (
         <>
           <p>The web version may show ads via <strong>Google AdSense</strong>, which can use cookies or similar technologies to personalize them.</p>
-          <p><strong>The iOS app may show ads via Adrop</strong> (launch screen, banner, popup and native ads). When Adrop has no ad to show, an ad from Google's ad network or its partner networks (Pangle, Unity Ads, Liftoff, AppLovin, ironSource, InMobi) may be shown instead. These may use the advertising identifier (iOS IDFA) to personalize ads. The Android app does not show ads.</p>
-          <p>On iOS, the app requests App Tracking Transparency (ATT) permission before using this identifier. The app works the same whether or not you grant this permission.</p>
+          <p><strong>The iOS and Android apps may show ads via Adrop</strong> (launch screen, banner, popup and native ads). When Adrop has no ad to show, an ad from Google's ad network or its partner networks (Pangle, Unity Ads, Liftoff, AppLovin, ironSource, InMobi) may be shown instead. These may use the device's advertising identifier (iOS IDFA, Android Advertising ID) to personalize ads.</p>
+          <p>On iOS, the app requests App Tracking Transparency (ATT) permission before using this identifier. On Android, you can reset or delete your Advertising ID, or opt out of personalized ads, in your device settings (Settings &gt; Privacy &gt; Ads, or Google &gt; Ads). The app works the same either way.</p>
           <p>For how ad data is used on the web version (Google AdSense), see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" style={{ color: "#2563eb" }}>Google's advertising policies</a>.</p>
         </>
       ),
@@ -539,8 +539,8 @@ function PrivacyPage({ onBack, th, t, lang }) {
       content: (
         <>
           <p>웹 버전(음식만안와요.com)은 <strong>Google AdSense</strong>를 통해 광고를 제공할 수 있습니다. Google AdSense는 쿠키 또는 유사 기술을 사용하여 광고를 맞춤화할 수 있습니다.</p>
-          <p><strong>iOS 앱 버전은 Adrop을 통해 광고(앱 시작 화면, 배너, 팝업, 네이티브 광고)를 표시할 수 있습니다.</strong> Adrop에 표시할 광고가 없을 때는 Google 광고 네트워크와 그 제휴 네트워크(Pangle, Unity Ads, Liftoff, AppLovin, ironSource, InMobi)의 광고가 대신 표시될 수 있습니다. 이들은 광고 개인화를 위해 광고 식별자(iOS IDFA)를 사용할 수 있습니다. Android 앱 버전에는 광고가 표시되지 않습니다.</p>
-          <p>iOS에서는 앱이 광고 식별자를 사용하기 전에 iOS의 App Tracking Transparency(ATT) 권한 요청을 통해 동의를 구하며, 동의하지 않아도 앱의 다른 기능은 동일하게 이용할 수 있습니다.</p>
+          <p><strong>iOS 및 Android 앱 버전은 Adrop을 통해 광고(앱 시작 화면, 배너, 팝업, 네이티브 광고)를 표시할 수 있습니다.</strong> Adrop에 표시할 광고가 없을 때는 Google 광고 네트워크와 그 제휴 네트워크(Pangle, Unity Ads, Liftoff, AppLovin, ironSource, InMobi)의 광고가 대신 표시될 수 있습니다. 이들은 광고 개인화를 위해 기기의 광고 식별자(iOS IDFA, Android 광고 ID)를 사용할 수 있습니다.</p>
+          <p>iOS에서는 앱이 광고 식별자를 사용하기 전에 iOS의 App Tracking Transparency(ATT) 권한 요청을 통해 동의를 구합니다. Android에서는 기기 설정(설정 &gt; 개인정보 보호 &gt; 광고, 또는 Google &gt; 광고)에서 광고 ID를 재설정·삭제하거나 맞춤 광고를 해제할 수 있습니다. 어느 경우에도 앱의 다른 기능은 동일하게 이용할 수 있습니다.</p>
           <p>웹 버전 광고(Google AdSense)의 데이터 사용에 관한 자세한 내용은 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" style={{ color: "#2563eb" }}>Google 광고 정책</a>을 참고하세요.</p>
         </>
       ),

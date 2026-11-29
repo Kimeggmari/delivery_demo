@@ -1,10 +1,19 @@
 import { Capacitor, registerPlugin } from "@capacitor/core";
+import { AdropNative } from "./adropNative";
 
-// App-local native plugin (ios/App/App/AdropPlugin.swift), iOS only. Android
-// uses the Adrop web SDK + AdropNative plugin instead (see components/PlatformAd).
+// App-local native plugin (ios/App/App/AdropPlugin.swift), iOS only.
 export const Adrop = registerPlugin("Adrop");
 
 export const isAdropAvailable = () => Capacitor.getPlatform() === "ios";
+
+// Inline banner/native ads drawn by the native SDK over the WebView. Both
+// platforms expose the same showInline / updateInline / removeInline + "adEvent"
+// API: iOS through AdropPlugin.swift, Android through AdropNativePlugin.java.
+// (Android can't use the Adrop web SDK: its WebView is served from
+// https://localhost, which Adrop always answers with test ads.)
+export const isInlineAdAvailable = () =>
+  Capacitor.isNativePlatform() && ["ios", "android"].includes(Capacitor.getPlatform());
+export const inlineAdPlugin = () => (Capacitor.getPlatform() === "android" ? AdropNative : Adrop);
 
 // Ad units from the Adrop console (app: 음식만안와요, iOS). The splash unit
 // is wired natively in AppDelegate.swift.

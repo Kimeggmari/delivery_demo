@@ -1,7 +1,8 @@
 import { Capacitor, registerPlugin } from "@capacitor/core";
 
-// Native-only Adrop formats (popupBottom now, splash later). See AdropNativePlugin.java.
-const AdropNative = registerPlugin("AdropNative");
+// Android native Adrop bridge (AdropNativePlugin.java): the bottom popup and
+// inline banner/native views laid over the WebView (used via lib/adrop.js).
+export const AdropNative = registerPlugin("AdropNative");
 
 let popupRequested = false;
 
