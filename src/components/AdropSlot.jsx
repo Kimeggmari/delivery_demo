@@ -66,6 +66,13 @@ export default function AdropSlot({ unitId, type = "banner", width = 320, height
       };
     };
 
+    // Off-screen, hidden placement at the slot's final size (see showInline below).
+    const initialLayout = () => {
+      const w = type === "native" ? Math.max(1, window.innerWidth - 32) : width;
+      const h = type === "native" ? Math.round(w * 9 / 16) + NATIVE_STRIP_HEIGHT : height;
+      return { id: slotId, x: 0, y: 0, width: w, height: h, clipTop: 0, clipBottom: 0, visible: false };
+    };
+
     const tick = () => {
       if (cancelled) return;
       const layout = measure();
@@ -83,10 +90,18 @@ export default function AdropSlot({ unitId, type = "banner", width = 320, height
       listener = await Adrop.addListener("adEvent", e => {
         if (e.id !== slotId) return;
         if (e.type === "received") setStatus("received");
-        else if (e.type === "failed") setStatus("failed");
+        else if (e.type === "failed") {
+          // e.g. ERROR_CODE_AD_NO_FILL (no direct ad, backfill not live) vs
+          // ERROR_CODE_AD_BACKFILL_NO_FILL (backfill asked, nothing returned).
+          console.warn("Adrop inline ad not filled", unitId, e.error);
+          setStatus("failed");
+        }
       });
       if (cancelled) { listener.remove(); return; }
-      const layout = measure() || { id: slotId };
+      // The placeholder isn't rendered until an ad arrives, so give the native
+      // view its final size up front: backfill (Google) ads pick a creative by
+      // the view's size at load() time and won't fill a 1×1 view.
+      const layout = measure() || initialLayout();
       try {
         await Adrop.showInline({ ...layout, unitId, type });
       } catch (err) {

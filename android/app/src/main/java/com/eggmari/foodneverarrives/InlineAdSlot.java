@@ -6,6 +6,7 @@ import android.graphics.Outline;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -38,6 +39,8 @@ import io.adrop.ads.nativeAd.AdropNativeAdView;
  * scroll offset, so it scrolls with the page and is clipped at the band edges.
  */
 final class InlineAdSlot {
+    private static final String TAG = "AdropInline";
+
     interface EventSink {
         void onEvent(String type, String error);
     }
@@ -96,6 +99,7 @@ final class InlineAdSlot {
 
                 @Override
                 public void onAdFailedToReceive(AdropNativeAd failed, AdropErrorCode code) {
+                    Log.w(TAG, "native " + unitId + " failed: " + code);
                     sink.onEvent("failed", String.valueOf(code));
                 }
             });
@@ -107,6 +111,7 @@ final class InlineAdSlot {
             b.setListener(new AdropBannerListener() {
                 @Override
                 public void onAdReceived(AdropBanner received) {
+                    Log.i(TAG, "banner " + unitId + " received, backfilled=" + received.isBackfilled());
                     sink.onEvent("received", null);
                 }
 
@@ -115,6 +120,7 @@ final class InlineAdSlot {
 
                 @Override
                 public void onAdFailedToReceive(AdropBanner failed, AdropErrorCode code) {
+                    Log.w(TAG, "banner " + unitId + " failed: " + code);
                     sink.onEvent("failed", String.valueOf(code));
                 }
             });
