@@ -11,6 +11,7 @@ const ADMIN_UIDS = [
   "1UjHah0eKahNm0scYAuzDM1C0883", // notebook (Whale browser)
   "gQQRfrG5soRz0rRjab49IBAe7x12", // dev site browser
   "gPT3NP2TN7QfFvzwx0o2H0Hr90j1", // phone (Android app, sideloaded debug build)
+  "gSCRjFKw8RdFqld1Lk8rtPwnFLv1", // added 2026-11-30
 ];
 
 export function isAdminUid(uid) {
